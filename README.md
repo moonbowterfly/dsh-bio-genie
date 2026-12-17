@@ -58,7 +58,7 @@ npx -y @deepseek-ai/dsh plugin --profile web add ./dsh-bio-dsh-bio-genie-<版本
 
 `--profile <name>` 是**必填选项**（不传报 `required option '--profile <name>' not specified`），Web 端固定用 `web`。
 
-**引擎兼容**：0.1.x 侧经 dsh **0.1.5-rc.2** 完整兼容核验（v0.1.3-alpha.2 → 0.1.5-rc.2 全量变更核对：零适配命中）与实机验证（全新安装 + 工具注册 + Python 引导 + 设置面板 + 真实会话）。**0.2.0+ 侧（含官方桌面端）已适配**：peer 声明放宽为 `^0.1.0-rc.6 || ^0.2.0-rc.1`（0.2.0-rc.2 上直接安装）；agent preset 改由插件自带声明提供（见「精灵专家人设」一节）；双端实机验证通过（0.2.0-rc.2：preset 自动出现 + 工具全量注册 + skill 动态定位；0.1.5-rc.2：启动正常、preset 行自动跳过）。
+**引擎兼容**：0.1.x 侧经 dsh **0.1.5-rc.2** 完整兼容核验（v0.1.3-alpha.2 → 0.1.5-rc.2 全量变更核对：零适配命中）与实机验证（全新安装 + 工具注册 + Python 引导 + 设置面板 + 真实会话）。**0.2.0+ 侧（含官方桌面端）已适配**：peer 声明放宽为 `^0.1.0-rc.6 || ^0.2.0-rc.1`（0.2.0-rc.2 上直接安装）；agent preset 改由插件自带声明提供（见「精灵专家人设」一节）；双端实机验证通过（0.2.0-rc.2：preset 自动出现 + 工具全量注册 + skill 动态定位；0.1.5-rc.2：启动正常、preset 行自动跳过）。**0.3.0 侧（0.3.0-rc.x）已适配**：peer 声明再放宽为 `^0.1.0-rc.6 || ^0.2.0-rc.1 || ^0.3.0-rc.1`；在隔离宿主 dsh CLI **0.3.0-rc.4** 上实测安装（自动加入 profile bundle）、`--dump-config`、web 启动与插件路由（200）通过；0.2.2-rc.5 上复验同样通过。
 
 安装后重启 dsh web 服务，插件即被加载。首次启动时插件会在后台自动引导 Python
 环境（下载 uv → Python 3.12 → venv → biopython，约 1-2 分钟），之后秒级就绪。
@@ -246,6 +246,7 @@ X 与 gap 在翻译时按未知碱基处理（Biopython 标准行为），含 X/
 - **人设源文件**（`preset/bio-genie/`：`preset.yml` + `agent.cordis.yml` + `skills/`）——覆盖 base persona，告诉 AI「你手头有 102 个工具 + 52 个 skill」；`cordis.patch.yml` 的 preset 段由 `scripts/build-preset-patch.mjs` 从此目录生成（单一数据源，勿手改生成物）。
 - **入门口诀**（`skills/dsh-bio-genie-expert.md`）——一个 meta-skill：「先看工作区 → 二选一（语义化工具 / `bio_python`） → 失败按 ACR 三层修 → 报告带可追溯链」。
 - **一键安装**：0.2.0+ 由插件自带的 preset 声明直接提供（装完即有，零后置动作）；0.1.x 由 `postinstall` 钩子把 preset 复制到 `~/.dsh/.agent-presets/bio-genie/`（需先批准构建脚本，见上文）。
+- **内置通用会话能力**：preset 同时对照官方 standard 预设补齐 `plan-mode`（计划模式 + `exit_plan_mode`）、`tool-goal` / `command-goal`（框架级 goal 与 `/goal`）、`time-context`（当前时间上下文）、`tool-jobs` / `tool-schedule`（后台任务 / 计划任务）——切到本预设后这些框架入口照常可用（与插件自带的 `bio_goal` 是两套，状态互不相通：框架 goal 跨轮持久化，bio_goal 属于 Autopilot 协议）。
 
 ### 它**不是**
 
@@ -359,7 +360,7 @@ agent 自动（实测行为）：
 | 维度 | 要求 |
 |------|------|
 | **Node** | `^22.19 \|\| >=24`（与 dsh 一致） |
-| **dsh** | peer 依赖 `@deepseek-ai/dsh-tools` 等为 `^0.1.0-rc.6 \|\| ^0.2.0-rc.1`（0.1.x 与 0.2.0+ 双线支持，含官方桌面端；安装方式见上文「安装」节） |
+| **dsh** | peer 依赖 `@deepseek-ai/dsh-tools` 等为 `^0.1.0-rc.6 \|\| ^0.2.0-rc.1 \|\| ^0.3.0-rc.1`（0.1.x / 0.2.x / 0.3.0-rc.x 支持，含官方桌面端；安装方式见上文「安装」节） |
 | **平台** | Windows / macOS / Linux（x86_64 / arm64），按平台自动下载对应 uv/Python |
 
 ---

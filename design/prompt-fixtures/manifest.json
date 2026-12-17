@@ -7,12 +7,12 @@
   ],
   "config_fingerprint": {
     "dsh_version": {
-      "value": "0.6.52",
+      "value": "0.6.53",
       "source": "package.json#version"
     },
     "preset": {
       "name": "bio-genie",
-      "digest_sha256": "cf32471483e2845ebd6d3c61631b9944a102e60d8e2f99abc14532ddebcdf24a",
+      "digest_sha256": "0c9642f4fc4f1ff650bb1779f553ed85bac4f4142fa1937071406ee3b501c8c0",
       "source": "preset/bio-genie/preset.yml + preset/bio-genie/agent.cordis.yml（按相对名排序逐文件 sha256 后再拼接哈希）"
     },
     "model": {
@@ -27,7 +27,7 @@
     }
   },
   "config_hash": {
-    "value": "60d93e49ad6f747a5466a67970f759683a02d805638008e5e379319cacc6bae6",
+    "value": "43ae2b331225d2d324c70508fc32b4f565f51001feffb7f9d299ad1295e14c6b",
     "canonical_fields": [
       "fixture_version",
       "dsh_version",

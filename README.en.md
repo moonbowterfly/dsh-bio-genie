@@ -54,7 +54,7 @@ npx -y @deepseek-ai/dsh plugin --profile web add ./dsh-bio-genie
 
 `--profile <name>` is **mandatory** (`required option '--profile <name>' not specified` otherwise); use `web` for the web app.
 
-**Engine compatibility**: on DSH **0.2.0+ (incl. the official desktop app)** the plugin installs with **zero version exemptions** (relaxed peers `^0.1.0-rc.6 || ^0.2.0-rc.1`) and the `bio-genie` preset ships with the plugin itself (no post-steps needed). On DSH **0.1.x** everything keeps working through the postinstall file-based preset. Both engines verified on real machines (2026-10-01).
+**Engine compatibility**: on DSH **0.2.0+ (incl. the official desktop app)** the plugin installs with **zero version exemptions** (relaxed peers `^0.1.0-rc.6 || ^0.2.0-rc.1`) and the `bio-genie` preset ships with the plugin itself (no post-steps needed). On DSH **0.1.x** everything keeps working through the postinstall file-based preset. Both engines verified on real machines (2026-10-01). **DSH 0.3.0-rc.x is supported as well**: peers were widened to `^0.1.0-rc.6 || ^0.2.0-rc.1 || ^0.3.0-rc.1`; verified on an isolated dsh CLI 0.3.0-rc.4 host (install + profile bundle, `--dump-config`, web boot and plugin routes returning 200) and re-checked on 0.2.2-rc.5.
 
 Restart the dsh web service to activate. On first startup the plugin bootstraps the Python environment in the background (download uv → Python 3.12 → venv → biopython, ~1-2 min); subsequent starts are ready in seconds.
 
@@ -176,6 +176,7 @@ This plugin also ships a **dsh agent preset** — `bio-genie` — that turns the
 - **Persona source files** (`preset/bio-genie/`: `preset.yml` + `agent.cordis.yml` + `skills/`) — override the base persona, telling AI: "you have 72 tools + 52 skills at hand"; the preset section of `cordis.patch.yml` is generated from this directory by `scripts/build-preset-patch.mjs` (single source of truth; do not hand-edit the generated file).
 - **Onboarding mantra** (`skills/dsh-bio-genie-expert.md`) — a meta-skill: "1. Inspect workspace → 2. Pick semantic tool / `bio_python` → 3. Fail by ACR three-layer repair → 4. Report with traceable chain".
 - **One-shot install**: on DSH 0.2.0+ the preset is shipped by the plugin’s own declaration (available immediately after install, zero post-steps); on DSH 0.1.x the `postinstall` hook copies the preset to `~/.dsh/.agent-presets/bio-genie/` (requires approving the build script — see the Chinese README’s 「安装后批准构建脚本」 section).
+- **Built-in framework capabilities**: the preset also mirrors the official standard preset's `plan-mode` (plan mode + `exit_plan_mode`), `tool-goal` / `command-goal` (framework goals and the `/goal` command), `time-context`, and `tool-jobs` / `tool-schedule` — these framework entries keep working after switching to this preset (separate from the plugin's `bio_goal`, which belongs to the Autopilot protocol).
 
 ### What it is **not**
 
@@ -288,7 +289,7 @@ On first tool call (or background warm-up at dsh startup) the plugin automatical
 | Dimension | Requirement |
 |-----------|-------------|
 | **Node** | `^22.19 \|\| >=24` (same as dsh) |
-| **dsh** | Peer deps `@deepseek-ai/dsh-tools` etc. at `^0.1.0-rc.6 \|\| ^0.2.0-rc.1` (both 0.1.x and 0.2.0+ incl. the official desktop app; see the Installation section above) |
+| **dsh** | Peer deps `@deepseek-ai/dsh-tools` etc. at `^0.1.0-rc.6 \|\| ^0.2.0-rc.1 \|\| ^0.3.0-rc.1` (0.1.x / 0.2.x / 0.3.0-rc.x incl. the official desktop app; see the Installation section above) |
 | **Platform** | Windows / macOS / Linux (x86_64 / arm64); platform-appropriate uv/Python is downloaded automatically |
 
 ---
